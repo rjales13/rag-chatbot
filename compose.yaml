@@ -1,0 +1,20 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: paperchat
+      POSTGRES_PASSWORD: local-dev-password
+      POSTGRES_DB: paperchat
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - paperchat-data:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U paperchat -d paperchat"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  paperchat-data:

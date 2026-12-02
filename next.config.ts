@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  ...(process.env.PLAYWRIGHT_TEST ? { distDir: ".next-playwright" } : {}),
+  serverExternalPackages: ["pdfjs-dist", "pg"],
   /* config options here */
   experimental: {
     agentFeedback: true,
